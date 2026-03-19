@@ -1,0 +1,10 @@
+version: 1
+default_template: ai_intel_daily
+templates:
+  ai_intel_daily:
+    title: "AI 情报日报"
+    sections:
+      - 重点结论
+      - 关键信号
+      - 对你的影响
+      - 下一步动作

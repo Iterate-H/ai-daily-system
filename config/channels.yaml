@@ -1,0 +1,5 @@
+version: 1
+telegram:
+  as_voice: true
+  silent: false
+  disable_caption: true

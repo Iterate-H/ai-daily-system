@@ -1,0 +1,6 @@
+tmp/
+out/
+logs/*.jsonl
+!logs/.gitkeep
+.DS_Store
+config/daily-report.yaml
