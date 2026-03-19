@@ -1,0 +1,28 @@
+{
+  "agentId": "main",
+  "name": "ai-intel:daily-0830",
+  "enabled": true,
+  "schedule": {
+    "kind": "cron",
+    "expr": "30 8 * * *",
+    "tz": "Asia/Shanghai"
+  },
+  "sessionTarget": "isolated",
+  "wakeMode": "next-heartbeat",
+  "payload": {
+    "kind": "agentTurn",
+    "message": "你将生成一份\"AI 效率日报\"（过去24小时），严格遵循提示文件，并先完成发送动作。\n\n请先读取并遵循：<WORKSPACE>/ai-daily-system/templates/ai-intel-daily-prompt.md\n\n发送流程（稳定优先，必须执行）：\n- 先发送文字版到 Telegram: <YOUR_CHAT_ID>。\n- 再发送语音音条（asVoice=true）。\n\n语音稳定性规则（硬约束）：\n1) 使用 Edge TTS 固定音色：zh-CN-XiaoxiaoNeural。\n2) 先生成\"可朗读文本 spoken_text\"：\n   - 删除/改写所有代码块、反引号、命令符号（如 &&、||、|、;）\n   - 链接改为\"可读短句（见文字版）\"，不要朗读完整 URL\n   - 保留核心信息，不改变结论\n3) 若首次语音生成失败：自动重试一次（分段，每段 <= 800 字）。\n4) 若二次仍失败：必须立刻发送一条\"失败说明\"文本到同一 Telegram，并在 60 秒内发送一条\"降级语音\"（只读：标题+3条行动建议），仍需 asVoice=true，禁止漏发语音。\n5) 语音 caption 固定：AI 效率日报（语音朗读）。\n\n完成全部发送后，你的最终回复只输出：NO_REPLY\n\n【质量与白名单限制（硬约束）】\n- 只允许使用白名单域名作为证据来源：github.com, huggingface.co, openai.com, anthropic.com, ai.meta.com, ai.googleblog.com, producthunt.com\n- 输出前必须按 `ai-daily-system/quality/rubric.md` 做自检：\n  1) 五个板块齐全\n  2) 行动建议恰好 3 条\n  3) 至少 3 个可验证链接\n  4) 不含 TODO/待补充/TBD\n- 若不满足上述任一项：先修正再发送，不允许直接投递。\n\n【质量失败自动自愈】\n- 若发送前质量自检未通过：必须先自动修正并重试 1 次（不打扰用户）。\n- 若重试后仍未通过：发送\"简短失败回执 + 草稿预览（至少含核心关注与3条行动建议）\"，然后结束。\n- 禁止静默失败。",
+    "timeoutSeconds": 900
+  },
+  "delivery": {
+    "mode": "none",
+    "channel": "telegram",
+    "to": "<YOUR_CHAT_ID>",
+    "bestEffort": true
+  },
+  "failureAlert": {
+    "after": 1,
+    "channel": "telegram",
+    "to": "<YOUR_CHAT_ID>"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "agentId": "main",
+  "name": "ai-daily:weekly-improvement-review",
+  "description": "每周汇总AI日报日志并给出改进建议（需用户确认）",
+  "enabled": true,
+  "schedule": {
+    "kind": "cron",
+    "expr": "30 20 * * 0",
+    "tz": "Asia/Shanghai"
+  },
+  "sessionTarget": "isolated",
+  "wakeMode": "now",
+  "payload": {
+    "kind": "agentTurn",
+    "message": "你是AI日报迭代分析器。\n\n步骤：\n1) 运行：node <WORKSPACE>/ai-daily-system/scripts/weekly-improvement-report.mjs\n2) 读取输出文件（脚本stdout里的 outPath）\n3) 给 Telegram <YOUR_CHAT_ID> 发送简短周报（<=12行）：\n   - 本周总运行/成功/失败\n   - Top失败类型（最多3条）\n   - 建议改进动作（最多3条）\n   - 最后一行必须是：请回复\"确认改进 1/2/3\"\n\n要求：只发建议，不要直接改脚本。必须等待用户确认后再改。"
+  },
+  "delivery": {
+    "mode": "announce",
+    "channel": "telegram",
+    "to": "<YOUR_CHAT_ID>",
+    "bestEffort": true
+  }
+}
